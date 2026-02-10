@@ -1,0 +1,249 @@
+/* ====== Layout ====== */
+.home{
+  margin-top: 80px;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 150px;
+  background: #fff;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* ====== Left Social ====== */
+.social-side{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 100px;
+  justify-content: center;   /* ✅ باش يجي فالنص عموديا */
+  gap: 26px;
+  height: 100%;
+  font-size: 30px;
+}
+
+.social-side a{
+  color: #000;
+  transition: 0.2s;
+}
+.social-side a:hover{ opacity: 0.6;
+  transform: scale(1.15); }
+
+/* ====== Center ====== */
+.center-content{
+  display: flex;;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;   /* ✅ توازن وسط الصفحة */
+  gap: 18px;
+}
+
+/* Image area */
+.image-area{
+  position: relative;
+  height: 360px;            /* ✅ نقصنا الارتفاع باش مايدزّش النص لتحت */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.back-shape{
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background-color: #a7c7c3;
+  border-radius: 50%;
+  z-index: 1;
+  top: 10px;
+}
+
+/* Profile */
+.profile-img{
+  width: 460px;
+  height: auto;
+  z-index: 2;
+  position: relative;
+  transform: translateY(0px);
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,0.12));
+}
+
+/* Text */
+.text-area{
+  text-align: center;
+  margin-top: -70px;
+  z-index: 3;
+}
+
+.main-name{
+  font-size: 80px;          /* ✅ كان كبير بزاف وكيقطع */
+  line-height: 0.95;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -2px;
+    transition: 0.3s;
+
+}
+.main-name:hover{
+  transform: scale(1.05);
+}
+
+.job-title{
+  margin: 15px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ====== Right Scroll ====== */
+.right-decoration{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.scroll-indicator{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  opacity: 0.8;
+  animation: bounce 1.5s infinite;
+}
+
+.scroll-indicator i{
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+@keyframes bounce{
+  0%,100%{transform: translateY(0);}
+  50%{transform: translateY(6px);}
+}
+
+/* ===================== Responsive ===================== */
+
+/* Large laptops */
+@media (max-width: 1200px){
+  .home{
+    padding: 0 80px;
+  }
+
+  .profile-img{
+    width: 420px;
+  }
+
+  .main-name{
+    font-size: 72px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px){
+  .home{
+    padding: 0 40px;
+  }
+
+  .social-side{
+    font-size: 26px;
+    padding-bottom: 0;
+  }
+
+  .profile-img{
+    width: 380px;
+  }
+
+  .back-shape{
+    width: 240px;
+    height: 240px;
+  }
+
+  .main-name{
+    font-size: 62px;
+  }
+
+  .text-area{
+    margin-top: -60px; /* نفس الفكرة ولكن أخف */
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px){
+  .home{
+    /* نخليها column باش ما يضيقش */
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    margin-top: 80px;
+    height: calc(100vh - 80px);
+  }
+
+  /* socials تولّي فوق فسطح */
+  .social-side{
+    flex-direction: row;
+    gap: 22px;
+    height: auto;
+    font-size: 24px;
+    padding-bottom: 0;
+    z-index: 4;
+  }
+
+  /* نحيد scroll right فالموبايل باش ما يزحمش */
+  .right-decoration{
+    display: none;
+  }
+
+  .image-area{
+    height: 300px;
+  }
+
+  .profile-img{
+    width: 320px;
+  }
+
+  .back-shape{
+    width: 220px;
+    height: 220px;
+  }
+
+  .text-area{
+    margin-top: -60px;
+  }
+
+  .main-name{
+    font-size: 48px;
+  }
+
+  .job-title{
+    font-size: 14px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 420px){
+  .profile-img{
+    width: 280px;
+  }
+
+  .back-shape{
+    width: 200px;
+    height: 200px;
+  }
+
+  .main-name{
+    font-size: 40px;
+  }
+
+  .text-area{
+    margin-top: -28px;
+  }
+}

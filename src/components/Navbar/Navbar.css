@@ -1,0 +1,199 @@
+/* Navbar.css */
+
+/* مهم: باش sections ما يدخلوش تحت navbar */
+html {
+  scroll-behavior: smooth;
+}
+section {
+  scroll-margin-top: 100px; /* نفس ارتفاع navbar تقريباً */
+}
+
+.navWrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo img {
+  width: 45px;
+  height: auto;
+}
+
+.nameLogo {
+  font-size: 1.5rem;
+  font-family: "Alice", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  color: #000;
+}
+
+/* Desktop links */
+.links {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.navLink {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  padding: 6px 6px;
+  position: relative;
+}
+
+.navLink:hover {
+  color: #000;
+}
+
+.navLink.active {
+  color: #000;
+}
+
+.navLink.active::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -6px;
+  height: 2px;
+  background: #000;
+  border-radius: 999px;
+}
+
+/* Download */
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.downloadCv {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.downloadCv:hover {
+  background-color: #333;
+  transform: scale(1.03);
+}
+
+/* Burger */
+.burger {
+  display: none;
+  width: 42px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  cursor: pointer;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.burger span {
+  display: block;
+  height: 2px;
+  background: #111;
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+
+/* burger animation */
+.burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+.burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile menu */
+.mobileMenu {
+  display: none;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  padding: 12px 5% 16px;
+}
+
+.mobileMenu.show {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobileLink {
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #333;
+}
+
+.mobileLink.active {
+  border-color: rgba(0, 0, 0, 0.22);
+  color: #000;
+}
+
+.mobileCv {
+  text-decoration: none;
+  text-align: center;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .links {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+}
